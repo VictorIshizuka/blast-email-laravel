@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\EmailList;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
 class EmailListController extends Controller
@@ -14,7 +15,22 @@ class EmailListController extends Controller
      */
     public function index()
     {
-        return view('email-list.index', ['emailLists' => EmailList::query()->paginate()]);
+        $search = request()->search;
+
+        $emaiLists = EmailList::query()
+            ->when(
+                $search,
+                fn(Builder $query) => $query
+                    ->where('title', 'like', "%$search%")
+                    ->orWhere('id', '=', $search)
+            )
+            ->paginate(5)
+            ->appends(compact('search'));
+
+        return view('email-list.index', [
+            'emailLists' =>  $emaiLists,
+            'search' => $search
+        ]);
     }
 
     /**
