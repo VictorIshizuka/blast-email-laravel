@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\EmailList;
 use App\Models\Subscriber;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class SubscriberController extends Controller
@@ -10,9 +12,19 @@ class SubscriberController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(EmailList $emailList)
     {
-        //
+        $search = request()->search;
+        return view('subscriber.index', ['search' => $search, 'subscribers' => $emailList->subscribers()
+            ->when(
+                $search,
+                fn(Builder $query) => $query
+                    ->where('name', 'like', "%$search%")
+                    ->orWhere('email', 'like', "%$search%")
+                    ->orWhere('id', '=', $search)
+            )
+            ->paginate(5)
+            ->appends(compact('search')), 'emailList' => $emailList]);
     }
 
     /**

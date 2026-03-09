@@ -17,7 +17,7 @@ class EmailListController extends Controller
     {
         $search = request()->search;
 
-        $emaiLists = EmailList::query()
+        $emailLists = EmailList::query()
         ->withCount('subscribers')
             ->when(
                 $search,
@@ -29,7 +29,7 @@ class EmailListController extends Controller
             ->appends(compact('search'));
 
         return view('email-list.index', [
-            'emailLists' =>  $emaiLists,
+            'emailLists' =>  $emailLists,
             'search' => $search
         ]);
     }
