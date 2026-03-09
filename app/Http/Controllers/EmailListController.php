@@ -18,6 +18,7 @@ class EmailListController extends Controller
         $search = request()->search;
 
         $emaiLists = EmailList::query()
+        ->withCount('subscribers')
             ->when(
                 $search,
                 fn(Builder $query) => $query
