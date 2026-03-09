@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\EmailList;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 
 class EmailListController extends Controller
 {
@@ -33,7 +35,21 @@ class EmailListController extends Controller
             'listFile' => ['required', 'file', 'extensions:csv']
         ]);
 
-        $file = $request->file('listFile');
+        $emails = $this->getEmailsFromCsvFile($request->file('listFile'));
+
+        DB::transaction(function () use ($data, $emails) {
+
+            $emailList = EmailList::query()->create(['title' => $data['title']]);
+
+            $emailList->subscribers()->createMany($emails);
+        });
+
+
+        return to_route('email-list.index');
+    }
+
+    private function getEmailsFromCsvFile(UploadedFile $file)
+    {
         $fileHandle = fopen($file->getRealPath(), 'r');
         $items = [];
 
@@ -47,14 +63,9 @@ class EmailListController extends Controller
                 'email' => $row[1]
             ];
         }
-
         fclose($fileHandle);
 
-        $emailList = EmailList::query()->create(['title' =>$data['title']]);
-
-        $emailList->subscribers()->createMany($items);
-
-        return to_route('email-list.index');
+        return $items;
     }
 
     /**
@@ -68,10 +79,7 @@ class EmailListController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(EmailList $emailList)
-    {
-        //
-    }
+    public function edit(EmailList $emailList) {}
 
     /**
      * Update the specified resource in storage.
