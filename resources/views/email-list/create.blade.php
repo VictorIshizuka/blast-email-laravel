@@ -4,7 +4,7 @@
     </x-slot>
 
     <x-card title="Create Email List">
-        <x-form post :action="route('email-list.store')">
+        <x-form :action="route('email-list.store')" post enctype="multipart/form-data">
             <div>
                 <x-input-label for="title" :value="__('Title')" />
                 <x-text-input id="title" class="block mt-1 w-full" type="text" name="title" :value="old('title')"
@@ -13,9 +13,9 @@
             </div>
 
             <div>
-                <x-input-label for="file" :value="__('File List')" />
-                <x-text-input id="file" class="block mt-1 w-full" type="file" name="file" autofocus />
-                <x-input-error :messages="$errors->get('file')" class="mt-2" />
+                <x-input-label for="file" :value="__('List File')" />
+                <x-text-input id="file" class="block mt-1 w-full" type="file" name="listFile" accept=".csv" autofocus />
+                <x-input-error :messages="$errors->get('listFile')" class="mt-2" />
             </div>
 
             <div class="flex items-center space-x-4">

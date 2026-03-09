@@ -28,12 +28,31 @@ class EmailListController extends Controller
      */
     public function store(Request $request)
     {
-       $data= $request->validate([
+        $data = $request->validate([
             'title' => ['required', 'max:255'],
-            // 'file' => ['required', 'file']
+            'listFile' => ['required', 'file', 'extensions:csv']
         ]);
 
-        EmailList::query()->create($data);
+        $file = $request->file('listFile');
+        $fileHandle = fopen($file->getRealPath(), 'r');
+        $items = [];
+
+        while (($row = fgetcsv($fileHandle, null, ',')) != false) {
+            if ($row[0] == 'Name'  && $row[1] == 'Email') {
+                continue;
+            }
+
+            $items[] = [
+                'name' => $row[0],
+                'email' => $row[1]
+            ];
+        }
+
+        fclose($fileHandle);
+
+        $emailList = EmailList::query()->create(['title' =>$data['title']]);
+
+        $emailList->subscribers()->createMany($items);
 
         return to_route('email-list.index');
     }
