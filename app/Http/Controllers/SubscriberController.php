@@ -30,17 +30,24 @@ class SubscriberController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(EmailList $emailList)
     {
-        //
+        return view('subscriber.create', compact('emailList'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, EmailList $emailList)
     {
-        //
+        $data = $request->validate([
+            'name' => ['required', 'string', 'min:3', 'max:255'],
+            'email' => ['required', 'email']
+        ]);
+
+        $emailList->subscribers()->create($data);
+
+        return to_route('subscribers.index', ['emailList' => $emailList]);
     }
 
     /**
@@ -70,8 +77,10 @@ class SubscriberController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Subscriber $subscriber)
+    public function destroy(mixed $list, Subscriber $subscriber)
     {
-        //
+        $subscriber->delete();
+
+        return back()->with('message', __('Susbscriber deleted from the list'));
     }
 }

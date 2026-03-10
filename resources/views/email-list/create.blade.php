@@ -3,7 +3,7 @@
         <x-h2> {{ __('Email List') }} > {{ __('Create Email List') }} </x-h2>
     </x-slot>
 
-    <x-card title="Create Email List">
+    <x-card">
         <x-form :action="route('email-list.store')" post enctype="multipart/form-data">
             <div>
                 <x-input-label for="title" :value="__('Title')" />

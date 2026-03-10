@@ -17,7 +17,9 @@ Route::middleware('auth')->group(function () {
 
 Route::resource('/email-list', EmailListController::class);
 
-Route::get('/email-list/{emailList}/subscriber', [SubscriberController::class, 'index'])->name('subscribers.index');
-Route::get('/email-list/{emailList}/subscriber/create', [SubscriberController::class, 'create'])->name('subscribers.create');
+Route::get('/email-list/{emailList}/subscribers', [SubscriberController::class, 'index'])->name('subscribers.index');
+Route::get('/email-list/{emailList}/subscribers/create', [SubscriberController::class, 'create'])->name('subscribers.create');
+Route::post('/email-list/{emailList}/subscribers/store', [SubscriberController::class, 'store'])->name('subscribers.store');
+Route::delete('/email-list/{emailList}/subscribers/{subscriber}', [SubscriberController::class, 'destroy'])->name('subscribers.destroy');
 
 require __DIR__ . '/auth.php';
