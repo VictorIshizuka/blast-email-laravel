@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Campaign;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class CampaignController extends Controller
@@ -72,6 +73,15 @@ class CampaignController extends Controller
      */
     public function destroy(Campaign $campaign)
     {
-        //
+        $campaign->delete();
+
+        return back()->with('message', __('Campaign successfully deleted!'));
+    }
+
+    public function restore(Campaign $campaign)
+    {
+        $campaign->restore();
+
+        return back()->with('message', __('Campaign successfully restored!'));
     }
 }

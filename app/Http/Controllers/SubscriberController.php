@@ -27,7 +27,8 @@ class SubscriberController extends Controller
                 ->when($search, fn(Builder $query) => $query->where('name', 'like', "%$search%")
                     ->orWhere('email', 'like', "%$search%")
                     ->orWhere('like', '=', "$search"))
-                ->paginate(),
+                ->paginate(2)
+                 ->appends(compact('search', 'withTrashed')),
             'search' => $search,
             'showTrash' => $showTrash
         ]);
