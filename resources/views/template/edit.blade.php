@@ -15,9 +15,10 @@
 
             <div>
                 <x-input-label for="body" :value="__('Body')" />
-                <x-input.text id="body" class="block mt-1 w-full" name="body" :value="old('body', $template->body)" autofocus />
+                <x-input.richtext name="body" :value="old('body', $template->body)" />
                 <x-input-error :messages="$errors->get('body')" class="mt-2" />
-            </div>
+            </div> 
+
 
             <div class="flex items-center space-x-4">
                 <x-button.link secondary :href="route('template.index')">
