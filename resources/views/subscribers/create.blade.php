@@ -1,6 +1,6 @@
 <x-layouts.app>
     <x-slot name="header">
-        <x-h2> {{ __('Email List') }} > {{ __('Subscribers') }} >  {{ __('Create Subscriber') }} </x-h2>
+        <x-h2> {{ __('Email List') }} > {{ $emailList->title }} >  {{ __('Add a new subscriber') }} </x-h2>
     </x-slot>
 
     <x-card>
@@ -20,9 +20,9 @@
             </div>
 
             <div class="flex items-center space-x-4">
-                <x-button.secondary type="reset">
+                <x-button.link secondary :href="route('subscribers.index', $emailList)">
                     {{ __('Cancel') }}
-                </x-button.secondary>
+                </x-button.link>
                 <x-button type="submit">
                     {{ __('Salve') }}
                 </x-button>

@@ -6,6 +6,7 @@ use App\Models\EmailList;
 use App\Models\Subscriber;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class SubscriberController extends Controller
 {
@@ -46,12 +47,12 @@ class SubscriberController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'min:3', 'max:255'],
-            'email' => ['required', 'email']
+            'email' => ['required', 'email', 'max:255', Rule::unique('subscribers')->where('email_list_id', $emailList->id)]
         ]);
 
         $emailList->subscribers()->create($data);
 
-        return to_route('subscribers.index', ['emailList' => $emailList]);
+        return to_route('subscribers.index', ['emailList' => $emailList])->with('message', __('Subscriber successfully created!'));
     }
 
     /**
