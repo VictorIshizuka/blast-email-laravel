@@ -14,18 +14,18 @@
             </div>
             <div>
                 <x-input-label for="title" :value="__('Email')" />
-                <x-text-input id="email" class="block mt-1 w-full" type="text" name="email" :value="old('email')"
+                <x-input.text id="email" class="block mt-1 w-full" type="text" name="email" :value="old('email')"
                     autofocus />
                 <x-input-error :messages="$errors->get('email')" class="mt-2" />
             </div>
 
             <div class="flex items-center space-x-4">
-                <x-secondary-button type="reset">
+                <x-button.secondary type="reset">
                     {{ __('Cancel') }}
-                </x-secondary-button>
-                <x-primary-button type="submit">
+                </x-button.secondary>
+                <x-button type="submit">
                     {{ __('Salve') }}
-                </x-primary-button>
+                </x-button>
             </div>
         </x-form>
 

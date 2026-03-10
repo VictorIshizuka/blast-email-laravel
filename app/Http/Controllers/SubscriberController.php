@@ -15,24 +15,28 @@ class SubscriberController extends Controller
     public function index(EmailList $emailList)
     {
         $search = request()->search;
-        return view('subscriber.index', ['search' => $search, 'subscribers' => $emailList->subscribers()
-            ->when(
-                $search,
-                fn(Builder $query) => $query
-                    ->where('name', 'like', "%$search%")
-                    ->orWhere('email', 'like', "%$search%")
-                    ->orWhere('id', '=', $search)
-            )
-            ->paginate(5)
-            ->appends(compact('search')), 'emailList' => $emailList]);
-    }
 
+        $showTrash = request()->get('showTrash', false);
+
+        return view('subscribers.index', [
+            'emailList' => $emailList,
+            'subscribers' => $emailList
+                ->subscribers()
+                ->when($showTrash, fn(Builder $query) => $query->withTrashed())
+                ->when($search, fn(Builder $query) => $query->where('name', 'like', "%$search%")
+                    ->orWhere('email', 'like', "%$search%")
+                    ->orWhere('like', '=', "$search"))
+                ->paginate(),
+            'search' => $search,
+            'showTrash' => $showTrash
+        ]);
+    }
     /**
      * Show the form for creating a new resource.
      */
     public function create(EmailList $emailList)
     {
-        return view('subscriber.create', compact('emailList'));
+        return view('subscribers.create', compact('emailList'));
     }
 
     /**
