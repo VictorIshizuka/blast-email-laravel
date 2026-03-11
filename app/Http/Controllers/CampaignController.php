@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CampaignStoreRequest;
 use App\Models\Campaign;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -33,15 +34,40 @@ class CampaignController extends Controller
      */
     public function create(?string $tab = null)
     {
-        return view('campaigns.create', compact('tab'));
+        return view('campaigns.create', [
+            'tab' => $tab,
+            'form' => match ($tab) {
+                'template' => '_template',
+                'schedule' => '_schedule',
+                default => '_config'
+            },
+            'data' => session()->get('campaigns::create', [
+                'name' =>  null,
+                'subject' =>  null,
+                'email_list_id' => null,
+                'template_id' => null,
+                'body' => null,
+                'track_click' => null,
+                'track_open' => null,
+                'send_at' => null
+            ])
+        ]);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(CampaignStoreRequest $request, ?string $tab = null)
     {
-        //
+        $data = $request->getData();
+
+        $toRoute = $request->getToRoute();
+
+        if ($tab == 'schedule') {
+            Campaign::create($data);
+        }
+
+        return response()->redirectTo($toRoute);
     }
 
     /**
