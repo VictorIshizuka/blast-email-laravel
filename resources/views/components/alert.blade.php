@@ -4,7 +4,7 @@
     'info' => null,
     'warning' => null,
     'danger' => null,
-    'no-icon' => false,
+    'noIcon' => false,
 ])
 
 <div @class([
@@ -13,8 +13,7 @@
     'border-sky-600' => $info,
     'border-amber-600' => $warning,
     'border-red-600' => $danger,
-])
-    role="alert">
+]) role="alert">
     <div @class([
         'flex w-full items-center gap-2 p-4',
         'bg-green-500/10' => $success,
@@ -29,7 +28,7 @@
             'text-amber-500 bg-sky-500/15' => $warning,
             'text-red-500 bg-sky-500/15' => $danger,
         ]) aria-hidden="true">
-            @unless($noIcon)
+            @unless ($noIcon)
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-6"
                     aria-hidden="true">
                     <path fill-rule="evenodd"
