@@ -9,4 +9,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Campaign extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public function emailList()
+    {
+        return $this->belongsTo(EmailList::class);
+    }
 }
