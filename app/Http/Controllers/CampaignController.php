@@ -90,7 +90,7 @@ class CampaignController extends Controller
         if ($tab == 'schedule') {
             $campaign = Campaign::create($data);
 
-          SendEmailCampaign::dispatchAfterResponse($campaign);
+            SendEmailCampaign::dispatchAfterResponse($campaign);
         }
 
         return response()->redirectTo($toRoute);
@@ -99,9 +99,15 @@ class CampaignController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Campaign $campaign)
+    public function show(Campaign $campaign, ?string $what = null)
     {
-        //
+        if (is_null($what)) {
+            return to_route('campaigns.show', ['campaign' => $campaign, 'what' => 'statistics']);
+        }
+
+        abort_unless(in_array($what, ['statistics', 'open', 'clicked']), 404);
+
+        return view('campaigns.show', compact('campaign', 'what'));
     }
 
     /**
