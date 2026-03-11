@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CampaignShowRequest;
 use App\Http\Requests\CampaignStoreRequest;
 use App\Jobs\SendEmailCampaign;
 use App\Mail\EmailCampaign;
@@ -99,15 +100,13 @@ class CampaignController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Campaign $campaign, ?string $what = null)
+    public function show(CampaignShowRequest $request, Campaign $campaign, ?string $what = null)
     {
-        if (is_null($what)) {
-            return to_route('campaigns.show', ['campaign' => $campaign, 'what' => 'statistics']);
-        }
+        $search = request()->search;
 
         abort_unless(in_array($what, ['statistics', 'open', 'clicked']), 404);
 
-        return view('campaigns.show', compact('campaign', 'what'));
+        return view('campaigns.show', compact('campaign', 'what', 'search'));
     }
 
     /**
