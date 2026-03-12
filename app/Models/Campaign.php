@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Campaign extends Model
 {
-    use HasFactory, SoftDeletes;
+    /** @use HasFactory<\Database\Factories\CampaignFactory> */
+    use HasFactory;
+    use SoftDeletes;
 
     protected function casts()
     {
@@ -22,7 +24,7 @@ class Campaign extends Model
         return $this->belongsTo(EmailList::class);
     }
 
-     public function mails()
+    public function mails()
     {
         return $this->hasMany(CampaignMail::class);
     }

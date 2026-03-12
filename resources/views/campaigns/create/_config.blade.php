@@ -13,6 +13,7 @@
 
     <div>
         <x-input-label for="email_list_id" :value="__('Email List')" />
+
         <x-select id="email_list_id" name="email_list_id">
             <option value="" @if (blank(old('email_list_id', $data['email_list_id']))) selected @endif></option>
 
@@ -22,11 +23,13 @@
                 </option>
             @endforeach
         </x-select>
+
         <x-input-error :messages="$errors->get('email_list_id')" class="mt-2" />
     </div>
 
     <div>
         <x-input-label for="template_id" :value="__('Template')" />
+
         <x-select id="template_id" name="template_id">
             <option value="" @if (blank(old('template_id', $data['template_id']))) selected @endif></option>
 
@@ -36,18 +39,17 @@
                 </option>
             @endforeach
         </x-select>
+
         <x-input-error :messages="$errors->get('template_id')" class="mt-2" />
     </div>
 
     <div>
-        <x-input.checkbox id="track_click" name="track_click" autofocus value="1" :isCheckedWhen="old('track_click', $data['track_click'])"
-            :label="__('Track Click')" />
+        <x-input.checkbox id="track_click" name="track_click" autofocus value="1" :isCheckedWhen="old('track_click', $data['track_click'])" :label="__('Track Click')" />
         <x-input-error :messages="$errors->get('track_click')" class="mt-2" />
     </div>
 
     <div>
-        <x-input.checkbox id="track_open" name="track_open" autofocus value="1" :isCheckedWhen="old('track_open', $data['track_open'])"
-            :label="__('Track Open')" />
+        <x-input.checkbox id="track_open" name="track_open" autofocus value="1" :isCheckedWhen="old('track_open', $data['track_open'])" :label="__('Track Open')" />
         <x-input-error :messages="$errors->get('track_open')" class="mt-2" />
     </div>
 </div>

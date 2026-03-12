@@ -116,7 +116,6 @@ class CampaignController extends Controller
         if ($what == 'statistics') {
             $query = $query->first()->toArray();
         }
-        // dd( $query);
 
         return view('campaigns.show', compact('campaign', 'what', 'search', 'query'));
     }
