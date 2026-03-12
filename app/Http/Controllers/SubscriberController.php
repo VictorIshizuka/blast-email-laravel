@@ -24,10 +24,13 @@ class SubscriberController extends Controller
             'subscribers' => $emailList
                 ->subscribers()
                 ->when($withTrashed, fn(Builder $query) => $query->withTrashed())
-                ->when($search, fn(Builder $query) => $query->where('name', 'like', "%$search%")
-                    ->orWhere('email', 'like', "%$search%")
-                    ->orWhere('like', '=', "$search"))
-                ->paginate(2)
+                ->when($search, fn(Builder $query) =>
+                $query->where(
+                    fn($q) => $q
+                        ->whereLike('name', "%$search%")
+                        ->orWhereLike('email', "%$search%")
+                ))
+                ->paginate()
                 ->appends(compact('search', 'withTrashed')),
             'search' => $search,
             'withTrashed' => $withTrashed
