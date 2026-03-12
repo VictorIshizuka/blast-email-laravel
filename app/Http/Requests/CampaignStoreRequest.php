@@ -41,10 +41,6 @@ class CampaignStoreRequest extends FormRequest
             $rules = [
                 'name' => ['required', 'max:255'],
                 'subject' => ['required', 'max:40'],
-                'body' => ['nullable'],
-                'track_click' => ['nullable'],
-                'track_open' => ['nullable'],
-                'send_at' => ['nullable'],
                 'email_list_id' => ['required', 'exists:email_lists,id'],
                 'template_id' => ['required', 'exists:templates,id'],
             ];

@@ -2,7 +2,6 @@
 
 namespace App\Jobs;
 
-use App\Mail\EmailCampaign;
 use App\Models\Campaign;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -15,19 +14,16 @@ class SendEmailsCampaignJob implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(public Campaign $campaign)
-    {
+    public function __construct(
+        public Campaign $campaign
+    ) {
         //
     }
 
-    /**
-     * Execute the job.
-     */
     public function handle(): void
     {
-          foreach ($this->campaign->emailList->subscribers as $subscriber) {
-            Mail::to($subscriber->email)
-                ->later($this->campaign->send_at, new EmailCampaign($this->campaign));
+        foreach ($this->campaign->emailList->subscribers as $subscriber) {
+            SendEmailCampaignJob::dispatch($this->campaign, $subscriber);
         }
     }
 }
