@@ -1,59 +1,86 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📨 Blast Email - Gerenciador de Envio de E-mails
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+O **Blast Email** é um sistema de gerenciamento de campanhas e disparos massivos de e-mails. O projeto foca no processamento eficiente de grandes volumes de dados (via upload de CSV) e na garantia de integridade das operações utilizando recursos avançados do ecossistema Laravel.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🏛️ Arquitetura MVC (Model-View-Controller)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+A aplicação foi estruturada seguindo os padrões de projeto recomendados para garantir escalabilidade e separação de responsabilidades.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* **Models:** Utilização de **Eloquent ORM** para representar as campanhas e listas de contatos, com suporte a **Database Transactions** para garantir que o processamento do CSV seja atômico.
+* **Views:** Interfaces dinâmicas construídas com  **Blade Components** , aproveitando o poder do **Tailwind CSS** e a biblioteca de componentes **DaisyUI** para um visual moderno e limpo.
+* **Controllers:** Lógica de negócio organizada com o auxílio de  **Route Model Binding** , injetando as instâncias dos modelos diretamente nas rotas para um código mais conciso.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 🛠️ Tecnologias e Conceitos Aplicados
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### **Core & Infraestrutura**
 
-## Laravel Sponsors
+* **Laravel 12 & PHP 8.2.25:** Exploração das últimas funcionalidades do framework e da linguagem.
+* **Migrations & Schema:** Modelagem de dados estruturada para gerenciar usuários e logs de envio.
+* **Artisan Commands:** Automação de processos via CLI para agilizar o desenvolvimento.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### **Segurança e Validação**
 
-### Premium Partners
+* **Laravel Breeze:** Sistema de autenticação robusto como fundação para o acesso administrativo.
+* **Form Requests:** Validação customizada para garantir a integridade dos arquivos CSV e dados de campanha.
+* **Policies (Políticas de Segurança):** Implementação de regras de autorização para restringir o acesso a dados sensíveis.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### **Ferramentas de Monitoramento e Teste**
 
-## Contributing
+* **Laravel DebugBar:** Inspeção profunda de queries, tempo de carregamento e uso de memória.
+* **MailPit:** Integração com servidor SMTP local para validação visual dos e-mails disparados.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 🔧 Instalação e Configuração
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Pré-requisitos
 
-## Security Vulnerabilities
+* PHP 8.2.25+
+* Composer
+* Node.js & NPM
+* SQLite (ou banco de preferência)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Passo a Passo
 
-## License
+1. **Clone o projeto:**
+   **Bash**
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```
+   git clone https://github.com/VictorIshizuka/blast-email-laravel.git
+   cd blast-email-laravel
+   ```
+2. **Instale as dependências:**
+   **Bash**
+
+   ```
+   composer install
+   npm install
+   ```
+3. **Ambiente e Banco de Dados:**
+   **Bash**
+
+   ```
+   cp .env.example .env
+   php artisan key:generate
+   touch database/database.sqlite
+   php artisan migrate --seed
+   ```
+4. **Servidor de E-mail (MailPit):**
+
+   * Certifique-se de que o MailPit esteja rodando e as credenciais no `.env` apontem para a porta SMTP correta (geralmente `1025`).
+5. **Rodar a aplicação:**
+   **Bash**
+
+   ```
+   php artisan serve
+   # Em outro terminal:
+   npm run dev
+   ```
+
+---
+
+**Desenvolvido por [Victor Ishizuka](https://github.com/VictorIshizuka)**
