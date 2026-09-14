@@ -11,13 +11,13 @@ abstract class TestCase extends BaseTestCase
 {
     use RefreshDatabase;
 
-    public function login(): User|Authenticatable
-    {
-        /** @var User|Authenticatable $user */
-        $user = User::factory()->create();
+    // public function login(): User|Authenticatable
+    // {
+    //     /** @var User|Authenticatable $user */
+    //     $user = User::factory()->create();
 
-        $this->actingAs($user);
+    //     $this->actingAs($user);
 
-        return $user;
-    }
+    //     return $user;
+    // }
 }

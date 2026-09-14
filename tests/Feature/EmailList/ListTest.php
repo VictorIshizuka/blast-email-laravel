@@ -1,79 +1,69 @@
 <?php
 
-namespace Tests\Feature\EmailList;
-
 use App\Models\EmailList;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 
-class ListTest extends \Tests\TestCase
-{
+use function Pest\Laravel\get;
+use function Pest\Laravel\getJson;
 
-    public function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    login();
+});
 
-        $this->login();
-    }
+test('need to be autenticated', function () {
+    Auth::logout();
 
-    public function test_need_to_be_autenticated()
-    {
-        Auth::logout();
+    getJson(route('email-list.index'))->assertUnauthorized();
 
-        $this->getJson(route('email-list.index'))->assertUnauthorized();
+    login();
 
-        $this->login();
+    getJson(route('email-list.index'))->assertSuccessful();
+});
 
-        $this->getJson(route('email-list.index'))->assertSuccessful();
-    }
+test('it should be paginate', function () {
+    // Arrange
+    EmailList::factory()->count(40)->create();
 
-    public function test_it_should_be_paginate()
-    {
-        // Arrange
-        EmailList::factory()->count(40)->create();
+    // Act
+    $response = get(route('email-list.index'));
 
-        // Act
-        $response = $this->get(route('email-list.index'));
+    // Asset
+    $response->assertViewHas('emailLists', function ($list) {
+        expect($list)->toBeInstanceOf(LengthAwarePaginator::class);
 
-        // Asset
-        $response->assertViewHas('emailLists', function ($list) {
-            $this->assertInstanceOf(LengthAwarePaginator::class, $list);
+        expect($list)->toHaveCount(5);
 
-            $this->assertCount(5, $list);
+        return true;
+    });
+});
 
-            return true;
-        });
-    }
+test('it should be able to search a list', function () {
+    // Arrange
+    EmailList::factory()->count(40)->create();
 
-    public function test_it_should_be_able_to_search_a_list()
-    {
+    $list = EmailList::factory()->create([
+        'title' => 'My List',
+    ]);
 
-        // Arrange
-        EmailList::factory()->count(40)->create();
+    $list2 = EmailList::factory()->create([
+        'title' => 'My List 2',
+    ]);
 
-        $list = EmailList::factory()->create([
-            'title' => 'My List',
-        ]);
+    // Act
+    $response = get(route('email-list.index', [
+        'search' => 'My List 2',
+    ]));
 
-        $list2 = EmailList::factory()->create([
-            'title' => 'My List 2',
-        ]);
+    // Asset
+    $response->assertViewHas('emailLists', function ($list) use ($list2) {
 
-        // Act
-        $response = $this->get(route('email-list.index', [
-            'search' => 'My List 2',
-        ]));
+        expect($list)->toHaveCount(1);
 
-        // Asset
-        $response->assertViewHas('emailLists', function ($list) use ($list2) {
+        expect($list->first()->title)->toEqual($list2->title);
 
-            $this->assertCount(1, $list);
+        expect($list->first()->id)->toEqual($list2->id);
 
-            $this->assertEquals($list2->title, $list->first()->title);
-
-            $this->assertEquals($list2->id, $list->first()->id);
-
-            return true;
-        });
-    }
-}
+        return true;
+    });
+});
