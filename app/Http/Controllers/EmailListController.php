@@ -18,7 +18,7 @@ class EmailListController extends Controller
         $search = request()->search;
 
         $emailLists = EmailList::query()
-        ->withCount('subscribers')
+            ->withCount('subscribers')
             ->when(
                 $search,
                 fn(Builder $query) => $query
@@ -111,6 +111,9 @@ class EmailListController extends Controller
      */
     public function destroy(EmailList $emailList)
     {
-        //
+        $emailList->subscribers()->delete();
+        $emailList->delete();
+
+        return to_route('email-list.index');
     }
 }
